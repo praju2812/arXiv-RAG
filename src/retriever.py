@@ -54,15 +54,7 @@ class Retriever:
             })
 
         return results
-    
 
-    def get_retriever(self):
-        """
-        Factory function to get the dense retriever.
-        Makes it easy to import in other scripts.
-        """
-        return self.retrieve
-    
 if __name__ == "__main__":
     retriever = Retriever()
     query = "What are the latest advancements in machine learning?"
