@@ -24,7 +24,8 @@ groq
 torchvision
 
 # Evaluation framework
-ragas>=0.1.0          
+ragas>=0.1.0  
+langchain-community<0.4.2      
 datasets>=2.14.0      
 
 # Sparse retrieval
