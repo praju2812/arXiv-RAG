@@ -22,3 +22,34 @@ python-dotenv>=1.0.0
 groq
 
 torchvision
+
+# Evaluation framework
+ragas>=0.1.0          
+datasets>=2.14.0      
+
+# Sparse retrieval
+rank-bm25>=0.2.2      
+
+# Experiment tracking
+mlflow>=2.8.0        
+
+# Testing & CI/CD
+pytest>=7.4.0
+pytest-cov>=4.1.0
+
+# Code quality (for CI/CD)
+black>=23.0.0
+isort>=5.12.0
+flake8>=6.0.0
+
+# ===== OPTIONAL (FUTURE ENHANCEMENTS) =====
+# Uncomment when needed
+
+# Data drift & monitoring
+# evidently>=0.4.0
+
+# Metrics & observability
+# prometheus-client>=0.18.0
+
+# Re-ranking (if you add cross-encoder)
+# sentence-transformers[cross-encoder]>=2.2.0
