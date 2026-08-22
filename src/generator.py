@@ -34,15 +34,17 @@ class Generator:
 
         context = "\n\n".join(context)
         prompt = (
-        f"Answer the following question using ONLY the provided research paper abstracts. "
-        f"Do not use any outside knowledge. If the answer cannot be found in the abstracts, say so.\n\n"
-        f"Question: {query}\n\n"
-        f"Abstracts:\n{context}"
-)
+            f"You are a research assistant. Answer the question using ONLY the provided abstracts. "
+            f"Be direct and concise. Do not add hedging phrases like 'the abstracts mention' or 'based on the provided papers'. "
+            f"Just state the facts. If the answer isn't in the abstracts, say 'This information is not available in the provided papers.' "
+            f"Do not explain your reasoning process.\n\n"
+            f"Question: {query}\n\n"
+            f"Abstracts:\n{context}"
+        )
         response = self.client.chat.completions.create(
             model=self.model,
             messages=[{"role": "user", "content": prompt}],
-            max_tokens=512
+            max_tokens=800
         )
 
         return response.choices[0].message.content

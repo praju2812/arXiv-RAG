@@ -1,13 +1,20 @@
 """
-Validate query isn't empty
-Retrieve papers using Retriever
-Extract abstracts from results
-Generate answer using Generator
-Return answer + papers
+
+Pipeline module that orchestrates the retrieval and generation of answers based on a query.
+This module defines the Pipeline class, which integrates the Retriever and Generator components to process a query and return a generated answer along with relevant research papers.
+
 """
+
+import sys
 
 from src.retriever import Retriever
 from src.generator import Generator 
+from src.retrievers.hybrid_retriever import HybridRetriever
+from src.retrievers.bm25_retriever import BM25Retriever
+
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent.parent))  # Add project root to path
 
 class Pipeline:
     """
@@ -20,8 +27,16 @@ class Pipeline:
         dict: A dictionary containing the generated answer and retrieved papers
     """
 
-    def __init__(self):
-        self.retriever = Retriever()
+    def __init__(self, retriever_strategy: str = "hybrid"):
+        """
+        Initialize the Pipeline with a specified retrieval strategy.
+        """
+        if retriever_strategy == "hybrid":
+            self.retriever = HybridRetriever(documents_path="data/arxiv_cs_ml_subset.jsonl")
+        elif retriever_strategy == "bm25":
+            self.retriever = BM25Retriever(documents_path="data/arxiv_cs_ml_subset.jsonl")
+        elif retriever_strategy == "specter":
+            self.retriever = Retriever()
         self.generator = Generator()
 
     def run ( self, query: str) -> dict:
