@@ -23,18 +23,19 @@ class Retriever:
         self.embedder = SpecterEmbedder()
         self.vector_store = PaperVectorStore(collection_name=collection_name, persist_dir=persist_dir) 
 
-    def retrieve(self, query: str) -> List[Dict]:
+    def retrieve(self, query: str, k: int = 5) -> List[Dict]:
         """
         Retrieves relevant papers based on query
 
         Args:
             query (str): The query string to search for relevant papers
+            k (int): The number of top results to return
 
         Returns:
             List[Dict]: A list of dictionaries containing the retrieved papers' information
         """
         query_vector = self.embedder.embed_query(query)
-        raw_results= self.vector_store.query(query_vector)
+        raw_results= self.vector_store.query(query_vector, top_k=k)
 
         # Zip the raw results into a clean list of dicts
         results = []
@@ -53,8 +54,8 @@ class Retriever:
                 "categories": metadata.get("categories", ""),
             })
 
-        return results
-    
+        return results[:k]  # Return only the top k results
+
 if __name__ == "__main__":
     retriever = Retriever()
     query = "What are the latest advancements in machine learning?"

@@ -16,6 +16,7 @@ INPUT_PATH = Path("data/arxiv-metadata-oai-snapshot.json")
 OUTPUT_PATH = Path("data/arxiv_cs_ml_subset.jsonl")
 TARGET_CATEGORIES = {"cs.LG", "cs.AI", "cs.CL", "cs.CV", "stat.ML"}
 MAX_PAPERS = 5000
+UPDATE_DATE_CUTOFF = "2024-01-01"  # Optional: filter papers updated after this date
 
 
 def filter_arxiv():
@@ -37,6 +38,10 @@ def filter_arxiv():
             paper_cats = set(paper.get("categories", "").split())
             
             if paper_cats & TARGET_CATEGORIES:
+                # Filter by update date if specified
+                if UPDATE_DATE_CUTOFF and paper.get("update_date", "") < UPDATE_DATE_CUTOFF:
+                    continue
+
                 filtered = {
                     "id": paper["id"],
                     "title": paper["title"].strip(),
