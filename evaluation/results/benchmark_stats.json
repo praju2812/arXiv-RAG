@@ -1,0 +1,9 @@
+{
+  "average_overlaps": {
+    "bm25_dense": 0.16666666666666666,
+    "bm25_hybrid": 2.75,
+    "dense_hybrid": 1.75
+  },
+  "num_queries": 12,
+  "k": 5
+}
