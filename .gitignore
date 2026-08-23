@@ -49,3 +49,4 @@ desktop.ini
 *.swo
 *.swotest_chroma/
 .env
+chroma_db/

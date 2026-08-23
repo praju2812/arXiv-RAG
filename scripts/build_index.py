@@ -6,6 +6,12 @@ Loop through papers, embed them, add to the store
 Persist the ChromaDB index to disk
 """
 import json
+import shutil
+
+from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).parent.parent))
+
 
 from src.embeddings import SpecterEmbedder
 from src.vector_store import PaperVectorStore
@@ -20,6 +26,8 @@ def build_index():
     Returns:
         None
     """
+    # Reset: wipe any existing index so we don't append to a stale/duplicated one
+    shutil.rmtree("./chroma_db", ignore_errors=True)
 
     # Load filtered papers from data/arxiv_cs_ml_subset.jsonl
     papers=[]
@@ -60,7 +68,6 @@ def build_index():
         ids.append(paper_id)
         documents.append(abstract)
         metadatas.append(metadata)
-
     # Add the papers to the vector store
     vector_store.add_papers(ids=ids, embeddings=embeddings, documents=documents, metadatas=metadatas)
     print(f"Added {len(papers)} papers to the vector store.")

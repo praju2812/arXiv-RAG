@@ -1,0 +1,47 @@
+{
+    "specter": {
+        "strategy": "specter",
+        "scores": {
+            "faithfulness": 0.6378401360544218,
+            "answer_relevancy": 0.6687279623718076,
+            "context_precision": 0.866071428528125,
+            "context_recall": 0.5390792158033537
+        },
+        "judge_model": "llama3.1:8b",
+        "num_test_queries": 28
+    },
+    "bm25": {
+        "strategy": "bm25",
+        "scores": {
+            "faithfulness": 0.7268707482993196,
+            "answer_relevancy": 0.7425088160009413,
+            "context_precision": 0.824074074029784,
+            "context_recall": 0.6692176870748299
+        },
+        "judge_model": "llama3.1:8b",
+        "num_test_queries": 28,
+        "deltas_vs_baseline": {
+            "faithfulness": 13.958138914811338,
+            "answer_relevancy": 11.033014585998735,
+            "context_precision": -4.84917907633956,
+            "context_recall": 24.140880868044505
+        }
+    },
+    "hybrid": {
+        "strategy": "hybrid",
+        "scores": {
+            "faithfulness": 0.5869047619047619,
+            "answer_relevancy": 0.6866675686668993,
+            "context_precision": 0.9404761904339285,
+            "context_recall": 0.7903450715950715
+        },
+        "judge_model": "llama3.1:8b",
+        "num_test_queries": 28,
+        "deltas_vs_baseline": {
+            "faithfulness": -7.9856019197440355,
+            "answer_relevancy": 2.682646353154488,
+            "context_precision": 8.591065292646038,
+            "context_recall": 46.61019167976511
+        }
+    }
+}

@@ -21,7 +21,7 @@ from pathlib import Path
 project_root = Path(__file__).parent.parent
 sys.path.insert(0, str(project_root))
 
-from retrievers.bm25_retriever import BM25Retriever
+from src.retrievers.bm25_retriever import BM25Retriever
 from src.retriever import Retriever
 
 class HybridRetriever: 
@@ -42,7 +42,7 @@ class HybridRetriever:
         self.specter_retriever = Retriever()
         self.k = k
 
-    def retrieve(self, query: str, k: int = 5, fetch_size: int = 20) -> List[Dict]:
+    def retrieve(self, query: str, k: int = 3, fetch_size: int = 20) -> List[Dict]:
         """
         Retrieve top k papers using hybrid approach.
         
@@ -109,7 +109,7 @@ class HybridRetriever:
     def get_retrieval_details(
         self, 
         query: str, 
-        k: int = 5, 
+        k: int = 3, 
         fetch_size: int = 20
     ) -> Dict:
         """
@@ -150,7 +150,7 @@ class HybridRetriever:
 if __name__ == "__main__":
     hybrid_retriever = HybridRetriever()
     query = "What are the latest advancements in machine learning?"
-    results = hybrid_retriever.retrieve(query, k=5)
+    results = hybrid_retriever.retrieve(query, k=3)
     print("Hybrid Retrieval Results:")
     for paper in results:
         print(f"- {paper['title']} (RRF Score: {paper['rrf_score']:.4f})")

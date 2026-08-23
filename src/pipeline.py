@@ -43,7 +43,7 @@ class Pipeline:
         if not query.strip():
             raise ValueError("Query cannot be empty.")
         
-        retrieved_papers = self.retriever.retrieve(query)
+        retrieved_papers = self.retriever.retrieve(query,k=3)
         abstracts = [paper["abstract"] for paper in retrieved_papers]
 
         if abstracts:

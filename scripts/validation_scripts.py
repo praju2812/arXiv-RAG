@@ -21,7 +21,7 @@ def main():
     )
     
     bm25 = BM25Retriever(
-        documents_path="/Users/prajaktapriyadarsini/Documents/Projects/arXiv-RAG/data/arxiv_cs_ml_subset.jsonl"  # ← CORRECT filename
+        documents_path="data/arxiv_cs_ml_subset.jsonl"  # ← CORRECT filename
     )
     
     # Test queries from your test_queries.json

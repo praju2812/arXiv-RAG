@@ -2,12 +2,12 @@
 Load HF_TOKEN from .env
 Accept a query (string) and context (list of retrieved abstracts)
 Format them into a prompt — something like "Answer this question using the provided research papers: {query}\n\nContext: {context}"
-Send that prompt to Groq using chat completions and model: llama-3.1-8b-instant
+Send that prompt to Ollama using chat completions and model: llama3.1:8b
 Return the generated answer as a string
 """
 
 from typing import List
-
+from langchain_ollama import ChatOllama
 from dotenv import load_dotenv
 import os
 from groq import Groq
@@ -19,11 +19,9 @@ class Generator:
     """
     Generates answer based on query and context
     """
-    MODEL_NAME = "llama-3.1-8b-instant"
     def __init__(self):
         
-        self.model= self.MODEL_NAME
-        self.client = Groq(api_key=os.getenv("GROQ_API_KEY"))
+        self.client = ChatOllama(model=os.getenv("GENERATOR_MODEL"), temperature=0, num_predict=800)
 
 
     def generate_answers(self,query:str, context:List[str])-> str:
@@ -32,7 +30,7 @@ class Generator:
         Generates answer on the basis of query and context
         """
 
-        context = "\n\n".join(context)
+        context = "\n\n".join(c[:600] for c in context)
         prompt = (
             f"You are a research assistant. Answer the question using ONLY the provided abstracts. "
             f"Be direct and concise. Do not add hedging phrases like 'the abstracts mention' or 'based on the provided papers'. "
@@ -41,14 +39,7 @@ class Generator:
             f"Question: {query}\n\n"
             f"Abstracts:\n{context}"
         )
-        response = self.client.chat.completions.create(
-            model=self.model,
-            messages=[{"role": "user", "content": prompt}],
-            max_tokens=800
-        )
-
-        return response.choices[0].message.content
-    
+        return self.client.invoke(prompt).content    
 
 if __name__ == "__main__":
     print (" Generator starting..")
