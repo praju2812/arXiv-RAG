@@ -88,4 +88,4 @@ def explore_dataset(filepath: str):
         print(f"  {p['update_date']}: {p['title'][:60]}")
 
 if __name__ == "__main__":
-    explore_dataset("/Users/prajaktapriyadarsini/Documents/Projects/arXiv-RAG/data/arxiv_cs_ml_subset.jsonl")
+    explore_dataset("data/arxiv_cs_ml_subset.jsonl")
