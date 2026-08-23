@@ -12,20 +12,11 @@ Loop through papers and display title, authors, abstract
 import os
 import sys
 
+project_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, project_root)
+
 import streamlit as st
 from src.pipeline import Pipeline
-
-# step 1: get absolute path of this file
-current_file = os.path.abspath(__file__)
-
-# step 2: get app/ directory of this file
-app_dir = os.path.dirname(current_file)  
-
-# step 3: get project root (one more level up)
-project_root = os.path.dirname(app_dir)
-
-# step 4: insert into sys.path
-sys.path.insert(0, project_root)
 
 @st.cache_resource(show_spinner=False)
 def load_pipeline():
