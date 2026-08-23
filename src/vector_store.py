@@ -25,9 +25,11 @@ class PaperVectorStore:
         # create chromadb.PersistentClient pointing to persist_dir
         self.client = chromadb.PersistentClient(path=persist_dir)
 
-        # get_or_create_collection with the given name
-        self.collection = self.client.get_or_create_collection(name=collection_name)
-        
+        # get_or_create_collection with the given name and use cosine distance metric for similarity search
+        self.collection = self.client.get_or_create_collection(
+            name=collection_name,
+            metadata={"hnsw:space": "cosine"},
+)        
     def add_papers(
         self,
         ids: List[str],

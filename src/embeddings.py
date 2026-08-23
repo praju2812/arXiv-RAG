@@ -31,11 +31,12 @@ class SpecterEmbedder:
                 "{title} [SEP] {abstract}" format for best results.
             batch_size: Number of texts to encode per batch.
             show_progress_bar: Display tqdm progress bar during encoding.
+            normalize_embeddings: Whether to normalize the embeddings to unit length.
         
         Returns:
             List of embedding vectors, each of dimension 768.
         """
-        return self.model.encode(texts, batch_size=batch_size, show_progress_bar=show_progress_bar).tolist()
+        return self.model.encode(texts, batch_size=batch_size, show_progress_bar=show_progress_bar, normalize_embeddings=True).tolist()
     
     def embed_query(self, query: str) -> List[float]:
         """
@@ -47,7 +48,7 @@ class SpecterEmbedder:
         Returns:
             Embedding vector as list of floats (dim=768).
         """
-        return self.embed_texts([query], show_progress_bar=False)[0]      
+        return self.embed_texts([f"{query} [SEP] {query}"], show_progress_bar=False)[0]      
 
 if __name__ == "__main__":
     print("Loading SPECTER model...")
