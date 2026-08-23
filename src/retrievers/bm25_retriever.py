@@ -64,7 +64,7 @@ class BM25Retriever:
         """Split text into lowercase words."""
         return text.lower().split()
     
-    def retrieve(self, query: str, k: int = 5) -> List[Dict]:
+    def retrieve(self, query: str, k: int = 3) -> List[Dict]:
         """ Tokenise the query similar to how documents are tokenised. Retrieve top-k papers for query."""
 
         # Tokenize the query
@@ -88,9 +88,9 @@ class BM25Retriever:
 # test the BM25Retriever
 if __name__ == "__main__":
     # Example usage
-    retriever= BM25Retriever(documents_path="/Users/prajaktapriyadarsini/Documents/Projects/arXiv-RAG/data/arxiv_cs_ml_subset.jsonl")
+    retriever= BM25Retriever(documents_path="data/arxiv_cs_ml_subset.jsonl")
     query= "What are the latest advancements in machine learning?"
-    results= retriever.retrieve(query, k=5)
+    results= retriever.retrieve(query, k=3)
     for res in results:
         print(f"Title: {res['title']}, Score: {res['score']}")
 
